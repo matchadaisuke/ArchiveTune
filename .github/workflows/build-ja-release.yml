@@ -19,44 +19,123 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Count untranslated strings
+      - name: Check untranslated and stale Japanese strings
         run: |
           python3 - <<'PY'
-          import xml.etree.ElementTree as ET, os
-          total_missing = 0
-          lines = []
-          for fn in ["strings.xml", "archivetune_strings.xml"]:
-              en = {e.get("name") for e in ET.parse(f"app/src/main/res/values/{fn}").getroot()}
+          import xml.etree.ElementTree as ET
+          import hashlib, json, os
+
+          PAIRS = [
+              ("app/src/main/res/values/strings.xml",
+               "app/src/main/res/values-ja/strings.xml"),
+              ("app/src/main/res/values/archivetune_strings.xml",
+               "app/src/main/res/values-ja/archivetune_strings.xml"),
+              ("app/src/main/res/values/modules.xml",
+               "app/src/main/res/values-ja/modules.xml"),
+              ("app/src/main/res/values/recap_strings.xml",
+               "app/src/main/res/values-ja/recap_strings.xml"),
+              ("app/src/gms/res/values/strings.xml",
+               "app/src/gms/res/values-ja/strings.xml"),
+          ]
+
+          def canon(e):
+              parts = [e.tag, e.get("name") or "", (e.text or "").strip()]
+              for c in e:
+                  parts.append(c.tag)
+                  parts.append(c.get("quantity") or "")
+                  parts.append((c.text or "").strip())
+              return "\x1f".join(parts)
+
+          def entries(path):
               try:
-                  ja = {e.get("name") for e in ET.parse(f"app/src/main/res/values-ja/{fn}").getroot()}
+                  root = ET.parse(path).getroot()
               except FileNotFoundError:
-                  ja = set()
-              missing = len(en - ja)
-              total_missing += missing
-              lines.append(f"- {fn}: {missing} untranslated")
-          summary = "\n".join(["## Untranslated strings (English fallback)", f"Total: {total_missing}"] + lines)
-          print(summary)
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write(summary + "\n")
+                  return {}
+              return {e.get("name"): e for e in root
+                      if e.get("translatable") != "false"}
+
+          try:
+              with open(".github/ja-baseline.json") as f:
+                  baseline = json.load(f).get("files", {})
+          except (FileNotFoundError, json.JSONDecodeError):
+              baseline = {}
+
+          missing_total = 0
+          stale_total = 0
+          missing_lines = []
+          stale_lines = []
+          for en_path, ja_path in PAIRS:
+              en = entries(en_path)
+              ja = entries(ja_path)
+              missing = sorted(set(en) - set(ja))
+              missing_total += len(missing)
+              missing_lines.append(f"### {en_path}: {len(missing)} untranslated")
+              missing_lines += [f"- `{k}`" for k in missing]
+              base = baseline.get(en_path, {})
+              stale = sorted(
+                  k for k in set(en) & set(ja) & set(base)
+                  if hashlib.sha1(canon(en[k]).encode()).hexdigest() != base[k]
+              )
+              stale_total += len(stale)
+              stale_lines.append(f"### {en_path}: {len(stale)} stale")
+              stale_lines += [f"- `{k}`" for k in stale]
+
+          missing_md = "\n".join(
+              ["## Untranslated strings (English fallback)",
+               f"Total: {missing_total}", ""] + missing_lines) + "\n"
+          stale_md = "\n".join(
+              ["## Stale Japanese translations",
+               "English source changed after translation; Japanese text may be outdated.",
+               f"Total: {stale_total}", ""] + stale_lines) + "\n"
+          print(missing_md)
+          print(stale_md)
           with open("untranslated.md", "w") as f:
-              f.write(summary + "\n")
+              f.write(missing_md)
+          with open("stale.md", "w") as f:
+              f.write(stale_md)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(missing_md + "\n" + stale_md)
           with open(os.environ["GITHUB_ENV"], "a") as f:
-              f.write(f"UNTRANSLATED_COUNT={total_missing}\n")
+              f.write(f"UNTRANSLATED_COUNT={missing_total}\n")
+              f.write(f"STALE_COUNT={stale_total}\n")
           PY
 
       - name: Record untranslated strings in an issue
-        if: env.UNTRANSLATED_COUNT != '0'
+        continue-on-error: true
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           TITLE="Untranslated strings"
-          BODY="$(cat untranslated.md)"
           EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
-          if [ -n "$EXISTING" ]; then
-            gh issue edit "$EXISTING" --body "$BODY"
+          if [ "$UNTRANSLATED_COUNT" = "0" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body-file untranslated.md
+              gh issue close "$EXISTING" --comment "No untranslated strings in the latest build."
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file untranslated.md
           else
-            gh issue create --title "$TITLE" --body "$BODY"
+            gh issue create --title "$TITLE" --body-file untranslated.md
+          fi
+
+      - name: Record stale translations in an issue
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE="Stale Japanese translations"
+          EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ "$STALE_COUNT" = "0" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body-file stale.md
+              gh issue close "$EXISTING" --comment "No stale translations in the latest build."
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file stale.md
+          else
+            gh issue create --title "$TITLE" --body-file stale.md
           fi
 
       - name: Set up JDK 21
@@ -93,7 +172,7 @@ jobs:
 
       - name: Publish GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           VERSION="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts | head -n 1)"
@@ -117,3 +196,26 @@ jobs:
             --title "ArchiveTune Japanese v${VERSION} (${STAMP}, personal fork)" \
             --notes-file release_notes.md
           echo "Released $TAG"
+
+      - name: Record build failure in an issue
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Build failure"
+            echo
+            echo "- Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "- Ref: ${{ github.ref }}"
+            echo "- Commit: ${{ github.sha }}"
+            echo "- Time (UTC): $(date -u '+%Y-%m-%d %H:%M:%S')"
+          } > build-failure.md
+          TITLE="Build failure"
+          EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file build-failure.md
+          else
+            gh issue create --title "$TITLE" --body-file build-failure.md
+          fi
