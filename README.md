@@ -1,3 +1,5 @@
+> **Personal fork with optimized Japanese localization.** This fork of [rukamori/ArchiveTune](https://github.com/rukamori/ArchiveTune) contains Japanese resources (`values-ja`) optimized to match YouTube Music's Japanese terminology, plus workflows that sync upstream release tags and publish signed APKs. Upstream repository: https://github.com/rukamori/ArchiveTune
+
 <div align="center">
 
   <img src="https://github.com/rukamori/ArchiveTune/blob/main/fastlane/metadata/android/en-US/images/icon.png" width="160" height="160" alt="ArchiveTune Logo" style="border-radius: 22%">
