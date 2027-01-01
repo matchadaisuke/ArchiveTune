@@ -35,7 +35,7 @@
     <string name="account_sign_out_dialog_title">YouTube Musicからサインアウトしますか？</string>
     <string name="account_sign_out_dialog_text">ライブラリを同期するには、再度ログインする必要があります。保存したアカウントは、アカウント切り替え画面で引き続き利用できます。</string>
     <string name="quick_picks">クイックピック</string>
-    <string name="speed_dial">スピードダイヤル</string>
+    <string name="speed_dial">クイックアクセス</string>
     <string name="forgotten_favorites">しばらく聴いていないお気に入り</string>
     <string name="keep_listening">続きを聴く</string>
     <string name="your_youtube_playlists">YouTubeのプレイリスト</string>
@@ -245,8 +245,8 @@
     <string name="add_to_playlist">プレイリストに追加</string>
     <string name="add_to_n_playlists">%1$d件に追加</string>
     <string name="no_playlists_yet">プレイリストはまだありません</string>
-    <string name="pin_to_speed_dial">スピードダイヤルにピン留め</string>
-    <string name="remove_from_speed_dial">スピードダイヤルから外す</string>
+    <string name="pin_to_speed_dial">クイックアクセスに固定</string>
+    <string name="remove_from_speed_dial">クイックアクセスの固定を解除</string>
     <string name="view_artist">アーティストを見る</string>
     <string name="view_album">アルバムを見る</string>
     <string name="view_all">すべて表示</string>
