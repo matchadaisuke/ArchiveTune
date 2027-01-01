@@ -488,7 +488,7 @@
     <string name="force_sync_on_switch_account">アカウント切り替え時に強制同期</string>
     <string name="force_sync_on_switch_account_desc">切り替え後、選択したアカウントのプレイリスト、高く評価した曲、アーティスト、アルバムを再同期します。</string>
     <string name="more_content">その他のコンテンツ</string>
-    <string name="general">一般</string>
+    <string name="general">全般</string>
     <string name="proxy">プロキシ</string>
     <string name="default_lib_chips">ライブラリで最初に開くタブを変更</string>
     <string name="arrange_library_chips">ライブラリタブの並び替え</string>
