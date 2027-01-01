@@ -84,6 +84,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
+import androidx.compose.ui.res.stringResource
+import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.AppBarHeight
 import kotlin.math.max
 
@@ -271,6 +273,8 @@ private fun SearchBarInputField(
     focusRequester: FocusRequester = remember { FocusRequester() },
     leftFocusRequester: FocusRequester? = null,
 ) {
+    val searchDescription = stringResource(R.string.search)
+    val suggestionsDescription = stringResource(R.string.suggestions_available)
     val coercedQuery = remember(query) { query.coerceTextRanges() }
     val focused = interactionSource.collectIsFocusedAsState().value
     val textColor =
@@ -314,9 +318,9 @@ private fun SearchBarInputField(
                             }
                         }
                     }.semantics {
-                        contentDescription = "Search"
+                        contentDescription = searchDescription
                         if (active) {
-                            stateDescription = "Suggestions available"
+                            stateDescription = suggestionsDescription
                         }
                     }.onKeyEvent {
                         if (it.key == Key.Enter) {

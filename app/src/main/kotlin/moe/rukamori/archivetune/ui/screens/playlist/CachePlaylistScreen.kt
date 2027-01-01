@@ -99,6 +99,7 @@ fun CachePlaylistScreen(
     scrollBehavior: TopAppBarScrollBehavior,
     viewModel: CachePlaylistViewModel = hiltViewModel(),
 ) {
+    val cacheSongsTitle = stringResource(R.string.cache_songs)
     val menuState = LocalMenuState.current
     val playerConnection = LocalPlayerConnection.current ?: return
     val haptic = LocalHapticFeedback.current
@@ -267,7 +268,7 @@ fun CachePlaylistScreen(
                             onShuffle = {
                                 playerConnection.playQueue(
                                     ListQueue(
-                                        title = "Cache Songs",
+                                        title = cacheSongsTitle,
                                         items = filteredSongs.shuffled().map { it.item.toMediaItem() },
                                     ),
                                 )
@@ -275,7 +276,7 @@ fun CachePlaylistScreen(
                             onPlay = {
                                 playerConnection.playQueue(
                                     ListQueue(
-                                        title = "Cache Songs",
+                                        title = cacheSongsTitle,
                                         items = filteredSongs.map { it.item.toMediaItem() },
                                     ),
                                 )
@@ -348,7 +349,7 @@ fun CachePlaylistScreen(
                                             } else {
                                                 playerConnection.playQueue(
                                                     ListQueue(
-                                                        title = "Cache Songs",
+                                                        title = cacheSongsTitle,
                                                         items = cachedSongs.map { it.toMediaItem() },
                                                         startIndex = cachedSongs.indexOfFirst { it.id == songWrapper.item.id },
                                                     ),

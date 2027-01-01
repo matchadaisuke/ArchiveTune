@@ -1528,4 +1528,17 @@
         <item quantity="other">%d songs couldn\'t be imported</item>
     </plurals>
     <string name="import_result_failed_items">Couldn\'t import</string>
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="back_online">Back online</string>
+    <string name="suggestions_available">Suggestions available</string>
+    <string name="queue_selection_title">Selection</string>
+    <string name="cache_songs">Cache Songs</string>
+    <string name="mix_from_playlist">Mix from Playlist</string>
+    <string name="copied_title">Copied Title</string>
+    <string name="copied_artist">Copied Artist</string>
+    <string name="glow_animated">Glow Animated</string>
+    <string name="blurred_background">Blurred background</string>
+    <string name="custom_background">Custom background</string>
+    <string name="collapse">Collapse</string>
+    <string name="album_art">Album Art</string>
 </resources>

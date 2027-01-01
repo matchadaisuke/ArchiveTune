@@ -38,6 +38,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.network.NetworkBannerUiState
 
 private data class NetworkBannerVisuals(
@@ -64,7 +66,7 @@ fun NetworkStatusBanner(
             NetworkBannerUiState.Offline,
             -> {
                 NetworkBannerVisuals(
-                    message = "No internet connection",
+                    message = stringResource(R.string.no_internet_connection),
                     icon = Icons.Default.CloudOff,
                     containerColor = Color(0xFF7F1D1D),
                     contentColor = Color.White,
@@ -73,7 +75,7 @@ fun NetworkStatusBanner(
 
             NetworkBannerUiState.BackOnline -> {
                 NetworkBannerVisuals(
-                    message = "Back online",
+                    message = stringResource(R.string.back_online),
                     icon = Icons.Default.CloudDone,
                     containerColor = Color(0xFF1E8E3E),
                     contentColor = Color.White,

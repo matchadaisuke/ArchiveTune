@@ -759,6 +759,7 @@ fun LocalPlaylistScreen(
                                                     LocalMixQueue(
                                                         database = database,
                                                         playlistId = playlist.id,
+                                                        title = context.getString(R.string.mix_from_playlist),
                                                         maxMixSize = 50,
                                                     ),
                                                 )
@@ -787,6 +788,7 @@ fun LocalPlaylistScreen(
                                                         LocalMixQueue(
                                                             database = database,
                                                             playlistId = playlist.id,
+                                                            title = context.getString(R.string.mix_from_playlist),
                                                             maxMixSize = 50,
                                                         ),
                                                     )
