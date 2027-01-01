@@ -637,7 +637,7 @@
     <string name="settings_integration_subtitle">Discord、Last.fm、Libre.fm、ListenBrainz</string>
     <string name="settings_backup_restore_subtitle">アプリデータのエクスポートと復元</string>
     <string name="settings_developer_options_title">開発者向けオプション</string>
-    <string name="settings_developer_options_subtitle">実験的な機能とデバッグ</string>
+    <string name="settings_developer_options_subtitle">実験的機能とデバッグ</string>
     <string name="settings_lyrics_subtitle">歌詞プロバイダーと翻訳</string>
     <string name="settings_content_subtitle">言語、国、おすすめの既定値</string>
     <string name="settings_internet_subtitle">プロキシ、DNS、およびネットワーク再生動作</string>
