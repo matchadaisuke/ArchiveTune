@@ -644,7 +644,7 @@
     <string name="settings_storage_subtitle">キャッシュ、ダウンロード、オフラインストレージ</string>
     <string name="settings_updates_subtitle">バージョン、リリースノート、アップデートチャネル</string>
     <string name="settings_about_subtitle">アプリ情報、ライセンス、コントリビューター</string>
-    <string name="settings_account_subtitle">サインインとアカウント同期の管理</string>
+    <string name="settings_account_subtitle">ログインとアカウント同期の管理</string>
     <string name="settings_stats_title">再生統計</string>
     <string name="settings_stats_subtitle">よく聴く曲・アーティストと再生履歴</string>
     <string name="settings_section_essentials">基本項目</string>
