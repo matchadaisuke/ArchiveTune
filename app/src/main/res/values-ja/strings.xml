@@ -595,6 +595,16 @@
     <string name="lyrics_mode_v2">V2（旧版）</string>
     <string name="lyrics_mode_enhanced">拡張</string>
     <string name="lyrics_animation_style_v2_only">V2 歌詞モードでのみ利用可能</string>
+    <string name="lyrics_animation_tuning">アニメーション調整</string>
+    <string name="lyrics_line_bounce_effect">行のバウンス効果</string>
+    <string name="lyrics_line_bounce_effect_description">行同期（LRC）の歌詞でバウンスアニメーションを有効にします。</string>
+    <string name="lyrics_bounce_amplitude">バウンスの大きさ</string>
+    <string name="lyrics_bounce_amplitude_description">単語が歌われるときのバウンス効果を調整します（%1$d%%）。</string>
+    <string name="lyrics_glow_intensity">グローの強さ</string>
+    <string name="lyrics_glow_intensity_description">歌われている単語のグローの明るさを調整します（%1$d%%）。</string>
+    <string name="lyrics_fill_transition_smoothness">フィル遷移の滑らかさ</string>
+    <string name="lyrics_fill_transition_smoothness_description">リキッドフィル効果のグラデーション端の幅を調整します（%1$d dp）。</string>
+    <string name="edit_title">%1$sを編集</string>
     <string name="lyrics_line_spacing">歌詞の行間</string>
     <string name="content">内容</string>
     <string name="action_logout">ログアウト</string>
