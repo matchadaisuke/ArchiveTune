@@ -75,10 +75,13 @@ jobs:
 
       - name: Restore signing keystore
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
         run: |
           mkdir -p app/keystore
-          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > app/keystore/release.keystore
+          base64 -d signing/keystore.enc.b64 > /tmp/keystore.enc
+          printf '%s' "$STORE_PASSWORD" > /tmp/pw.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in /tmp/keystore.enc -out app/keystore/release.keystore -pass file:/tmp/pw.txt
+          rm -f /tmp/keystore.enc /tmp/pw.txt
 
       - name: Build signed release APK (personal fork)
         env:
