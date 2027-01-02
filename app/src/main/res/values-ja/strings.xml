@@ -59,7 +59,7 @@
     <string name="filter_albums">アルバム</string>
     <string name="filter_artists">アーティスト</string>
     <string name="filter_playlists">プレイリスト</string>
-    <string name="filter_community_playlists">コミュニティプレイリスト</string>
+    <string name="filter_community_playlists">コミュニティのプレイリスト</string>
     <string name="filter_featured_playlists">注目のプレイリスト</string>
     <string name="no_results_found">結果が見つかりませんでした</string>
     <string name="top_results">主な検索結果</string>
@@ -69,7 +69,7 @@
     <string name="cached">キャッシュ済み</string>
     <string name="local_files">ローカルファイル</string>
     <string name="downloaded_desc">ダウンロード済み</string>
-    <string name="instant_playback">インスタント再生</string>
+    <string name="instant_playback">すぐに再生</string>
     <string name="on_device">端末内</string>
     <string name="recently_played">最近再生した曲</string>
     <string name="top_mixes">おすすめのトップミックス</string>
@@ -85,7 +85,7 @@
     <string name="your_playlists">プレイリスト</string>
     <string name="see_all">すべて表示</string>
     <string name="genre_featured_playlists">注目のプレイリスト</string>
-    <string name="genre_community_playlists">コミュニティプレイリスト</string>
+    <string name="genre_community_playlists">コミュニティのプレイリスト</string>
     <string name="genre_more_songs">もっと見る · 曲</string>
     <string name="genre_more_playlists">もっと見る · プレイリスト</string>
     <string name="genre_more_albums">もっと見る · アルバム</string>
@@ -112,7 +112,7 @@
     <string name="custom_order">カスタム順</string>
     <string name="list_view">リストビュー</string>
     <string name="grid_view">グリッドビュー</string>
-    <string name="personal_label">パーソナル</string>
+    <string name="personal_label">自分用</string>
     <string name="youtube_synced">YouTubeと同期済み</string>
     <string name="options_label">オプション</string>
     <string name="most_tracks">曲数が多い順</string>
@@ -380,7 +380,7 @@
     <string name="playlist_synced">プレイリストが同期されました</string>
     <string name="undo">元に戻す</string>
     <string name="lyrics_not_found">歌詞が見つかりません</string>
-    <string name="lyrics_word_sync">ワードシンク</string>
+    <string name="lyrics_word_sync">単語同期</string>
     <string name="lyrics_now_singing">%1$s</string>
     <string name="lyrics_resume_auto_scroll">再開</string>
     <string name="sleep_timer">スリープタイマー</string>
@@ -866,8 +866,8 @@
     <string name="uptime">稼働時間</string>
     <string name="total_requests">総リクエスト数</string>
     <string name="success_rate">成功率</string>
-    <string name="providers">プロバイダー</string>
-    <string name="lyrics_enabled_providers">有効なプロバイダー</string>
+    <string name="providers">提供元</string>
+    <string name="lyrics_enabled_providers">有効な提供元</string>
     <string name="paxsenix_status_operational">稼働中</string>
     <string name="paxsenix_status_degraded">一部障害中</string>
     <string name="paxsenix_status_down">停止中</string>

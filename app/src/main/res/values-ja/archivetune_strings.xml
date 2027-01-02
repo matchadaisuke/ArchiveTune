@@ -318,7 +318,7 @@
     <string name="continuous">連続</string>
     <string name="liked">高評価</string>
     <string name="offline">ダウンロード済み</string>
-    <string name="my_top">マイトップ</string>
+    <string name="my_top">よく聴いた曲</string>
     <string name="cached_playlist">キャッシュ済み</string>
     <string name="sync_playlist">プレイリストを同期</string>
     <string name="playlist_sync_progress_step">%1$d/%2$d曲</string>
@@ -884,7 +884,7 @@
     <string name="ai_translation_menu">AI翻訳</string>
     <string name="about_lead_developer">リード開発者</string>
     <string name="about_archive_tune_team">チーム</string>
-    <string name="about_respecter">リスペクター</string>
+    <string name="about_respecter">スペシャルサンクス</string>
     <string name="about_contributors">コントリビューター</string>
     <string name="about_translation_contributors_error">翻訳クレジットを読み込めませんでした。</string>
     <string name="about_contributor_translation">翻訳の貢献者</string>
